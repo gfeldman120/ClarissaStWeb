@@ -6755,7 +6755,7 @@ Transform:
   m_GameObject: {fileID: 646047644}
   serializedVersion: 2
   m_LocalRotation: {x: 0.0000118247535, y: -0.000000017837868, z: 0.000008351001, w: 1}
-  m_LocalPosition: {x: -0.0000000016298145, y: -35, z: 0.00016008317}
+  m_LocalPosition: {x: -0.0000000018626451, y: -35, z: 0.00016008317}
   m_LocalScale: {x: 2, y: 10, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6811,7 +6811,7 @@ MonoBehaviour:
       z: 2.188711302013253
       w: 0
     c3:
-      x: 999572.1883994254
+      x: 999572.1883994251
       y: -4552379.187317207
       z: 4339644.823353721
       w: 1
@@ -8034,7 +8034,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &755972379
 Transform:
   m_ObjectHideFlags: 0
@@ -8045,7 +8045,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0.7071068, w: 0}
   m_LocalPosition: {x: 0, y: 1, z: 0}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
+  m_LocalScale: {x: 0.1, y: 0.1, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -8062,7 +8062,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d36b970485c94cd42ae49e54f8597bae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FakeGif
-  frames: []
+  frames:
+  - {fileID: 2800000, guid: d735ee3ef14fd6d40b9984bc1eb4e13f, type: 3}
+  - {fileID: 2800000, guid: 48a7a71e88d2f4e468d5860e308c8a7a, type: 3}
+  - {fileID: 2800000, guid: 89a6d57c94df84b448a3246aba90e406, type: 3}
+  - {fileID: 2800000, guid: 99b6ef898a50454448f3d7d9deab8512, type: 3}
+  - {fileID: 2800000, guid: 4cff8a3499568524084d2599e3faaed2, type: 3}
+  - {fileID: 2800000, guid: 6d9ff3a0f3d22254c86d2cc2b41995dc, type: 3}
+  - {fileID: 2800000, guid: 27cff9932c2b8874ab21cb9e557804f7, type: 3}
+  - {fileID: 2800000, guid: 40052e8c3cb32f0459d8bb701b143069, type: 3}
+  - {fileID: 2800000, guid: a1d4566b0201f744fb0e2e34a7b8a14f, type: 3}
+  - {fileID: 2800000, guid: 6e7475b0ef1564a4dba714b713d005bd, type: 3}
+  - {fileID: 2800000, guid: a857c22079f519346b3085fa4e4eac77, type: 3}
+  - {fileID: 2800000, guid: 984e15921cb18184ea38fbd535350160, type: 3}
+  - {fileID: 2800000, guid: f3782bb1c6bca3e4eb42a783654a09b9, type: 3}
+  - {fileID: 2800000, guid: 6dece2996143f4140b1a08f718a9c29e, type: 3}
+  - {fileID: 2800000, guid: c63fad0141e16b14282f07ad63701276, type: 3}
+  - {fileID: 2800000, guid: bc6aef9a903b05c49853a300a6b91a7b, type: 3}
+  - {fileID: 2800000, guid: 569044bca0e1933498f46cf1c29e3e8d, type: 3}
+  - {fileID: 2800000, guid: 9c23a656974e3db4e9cb0cbe1c2aac89, type: 3}
+  - {fileID: 2800000, guid: 0e3dea3d19b85ad44a97b976fd7ec31f, type: 3}
+  - {fileID: 2800000, guid: 56a8a873347c20046bd8e360bc91cbf1, type: 3}
+  - {fileID: 2800000, guid: 9f9e3aa46baf737499b42582f364c610, type: 3}
+  - {fileID: 2800000, guid: 13e650dd34726bd4da84f2fb462fea1a, type: 3}
+  - {fileID: 2800000, guid: 4a93e268f7e738d45878bf839367975c, type: 3}
+  - {fileID: 2800000, guid: 4c9473f5174fbde4e9c0230424a2028f, type: 3}
+  material: {fileID: 2100000, guid: 501f80dd19b05284d909a11abd48c1bc, type: 2}
+  framesPerSecond: 24
+  loop: 1
+  facePlayer: 1
+  ignorePitch: 1
+  playerTransform: {fileID: 963194228}
 --- !u!23 &755972381
 MeshRenderer:
   m_ObjectHideFlags: 0
