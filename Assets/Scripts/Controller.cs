@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.EventSystems;
 
 public class Controller : MonoBehaviour
 {
@@ -8,8 +9,9 @@ public class Controller : MonoBehaviour
     [SerializeField] private LayerMask teleportLayer;
     [SerializeField] private GameObject teleportPreview;
     [SerializeField] private LayerMask reconstructionMask;
-    [SerializeField] private LayerMask geoMask;
-    private bool usingGeoMask;
+    [SerializeField] private LayerMask mask360;
+    [SerializeField] private ChangeSkybox skyboxManager;
+    private bool using360Mask;
     private bool dragging;
     private Vector2 initialPosition;
     private Vector2 lastPosition;
@@ -18,7 +20,6 @@ public class Controller : MonoBehaviour
     private float teleportTimer = 0.0f;
     private RaycastHit rayData;
     private bool rayHit = false;
-    private bool flying = false;
     private bool stopPreview = false;
 
     // Update is called once per frame
@@ -28,6 +29,12 @@ public class Controller : MonoBehaviour
         // Do mobile controls
         if (Input.touchCount > 0)
         {
+            // Stop if hovering over button
+            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject(Input.GetTouch(0).fingerId))
+            {
+                dragging = false;
+                return;
+            }
             Touch touch = Input.GetTouch(0);
             switch (touch.phase)
             {
@@ -66,6 +73,12 @@ public class Controller : MonoBehaviour
         }
         // Do mouse controls
         else {
+            // Stop if hovering over button
+            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            {
+                dragging = false;
+                return;
+            }
             // If this frame is the mouse button being pressed
             if (Input.GetMouseButtonDown(0))
             {
@@ -90,17 +103,6 @@ public class Controller : MonoBehaviour
             {
                 Teleport();
             }
-
-            if (Input.GetKeyDown(KeyCode.Space))
-            {
-                DebugFly();
-            }
-
-            if (Input.GetKeyDown(KeyCode.R))
-            {
-                usingGeoMask = !usingGeoMask;
-                Camera.allCameras[0].cullingMask = usingGeoMask ? geoMask : reconstructionMask;
-            }
         }
     }
 
@@ -109,6 +111,11 @@ public class Controller : MonoBehaviour
     /// </summary>
     void SaveRaycast()
     {
+        // Don't teleport if in the 360 view
+        if (using360Mask)
+        {
+            return;
+        }
         Ray ray = GetComponent<Camera>().ScreenPointToRay(initialPosition);
         rayHit = Physics.Raycast(ray, out rayData, 1000.0f, teleportLayer);
         if (rayHit)
@@ -174,18 +181,19 @@ public class Controller : MonoBehaviour
     }
 
     /// <summary>
-    /// If on the ground, fly up
+    /// Change the view between the reconstruction and 360 views
     /// </summary>
-    void DebugFly()
+    public void ChangeView()
     {
-        if (flying)
+        using360Mask = !using360Mask;
+        Camera.allCameras[0].cullingMask = using360Mask ? mask360 : reconstructionMask;
+        if (using360Mask)
         {
-            transform.position -= new Vector3(0,50,0);
+            skyboxManager.LoadSkybox();
         }
         else
         {
-            transform.position += new Vector3(0,50,0);
+            skyboxManager.RevertSkybox();
         }
-        flying = !flying;
     }
 }
