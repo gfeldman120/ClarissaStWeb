@@ -59,7 +59,7 @@ public class Controller : MonoBehaviour
                 case TouchPhase.Ended:
                     if (dragging)
                     {
-                        Teleport();
+                        TeleportOrSFX();
                     }
                     dragging = false;
                     break;
@@ -101,7 +101,7 @@ public class Controller : MonoBehaviour
             // If this frame is the mouse button being released and not dragging cursor, teleport
             if (Input.GetMouseButtonUp(0) && !dragging)
             {
-                Teleport();
+                TeleportOrSFX();
             }
         }
     }
@@ -139,10 +139,24 @@ public class Controller : MonoBehaviour
     }
 
     /// <summary>
-    /// Teleport the user to the initial position of the cursor
+    /// Try to play SFX if it exists, otherwise teleport the user to the initial position of the cursor
     /// </summary>
-    void Teleport()
+    void TeleportOrSFX()
     {
+        // If an SFX button was hit, play SFX and don't teleport
+        if (rayData.collider == null)
+        {
+            return;
+        }
+        Debug.Log(rayData.transform.gameObject.name);
+        SFX sfx = rayData.collider.GetComponent<SFX>();
+        if (sfx != null)
+        {
+            sfx.PlaySFX();
+            stopPreview = true;
+            teleportPreview.SetActive(false);
+            return;
+        }
         // Only teleport if allowed
         if (teleportTimer > 0.0f || !rayHit)
         {
