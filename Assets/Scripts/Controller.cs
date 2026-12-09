@@ -57,10 +57,11 @@ public class Controller : MonoBehaviour
                     break;
                 // Finger released
                 case TouchPhase.Ended:
-                    if (dragging)
+                    if (!dragging)
                     {
                         TeleportOrSFX();
                     }
+                    StartCoroutine(TeleportDelay());
                     dragging = false;
                     break;
                 // Finger otherwise no longer in use
